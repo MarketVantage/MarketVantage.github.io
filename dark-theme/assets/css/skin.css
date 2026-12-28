@@ -1,0 +1,172 @@
+/* ==========================================================================
+   LIMFA SKIN  ·  the only file you edit to restyle the site
+   --------------------------------------------------------------------------
+   Everything visual that might change is a variable here. site.css reads these
+   and never hard-codes a radius, a font or a size.
+
+   QUICK SWITCHES (no CSS editing): open assets/js/skin.js and change one word.
+     corners : square | soft | round
+     heads   : serif  | sans | condensed
+     scale   : s | m | l
+     density : compact | regular | airy
+     buttons : solid | outline
+     cta     : glow | volt | amber | classic      (the colour of the Schedule a Demo button)
+   Try them live on design.html, or add them to any URL:  index.html?corners=round&heads=sans
+
+   Fonts are loaded for review only until web licences are confirmed
+   (Minion Pro and DIN Pro are commercial faces).
+   ========================================================================== */
+
+@font-face{font-family:"Instrument Sans";src:url("../fonts/InstrumentSans-Variable.ttf") format("truetype");font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/Inter-Variable.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/Inter-Italic-Variable.ttf") format("truetype");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"DIN Pro";src:url("../fonts/DINPro-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Minion Pro";src:url("../fonts/MinionPro-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  color-scheme:only light;
+
+  /* ---- 1. BRAND COLOURS (official palette, do not change) ---------------- */
+  --black:#1D252D;            /* Command Black */
+  --red:#EF3F24;              /* Pulse Red: graphic accent only */
+  --mist:#D8E1E6;             /* Recovery Mist */
+  --blue:#89B0DD;             /* Restore Blue */
+
+  /* AA-safe partners and tints derived from the four above */
+  --red-action:#E02C10;       /* button fill, small red text on white */
+  --red-deep:#AC220D;         /* hover, small red text on tinted surfaces */
+  --red-soft:#F4806D;         /* small red text on dark surfaces */
+  --blue-deep:#3777C0;
+  --blue-100:#DEE9F5;         /* light blue surface */
+  --white:#FFFFFF;
+  --mist-50:#F2F5F7;          /* off-white surface */
+  --mist-100:#E8EEF1;
+  --mist-300:#C3CFD6;
+  --mist-400:#A9B7C0;
+  --ink-700:#3A454F;
+  --ink-500:#5B6770;
+  --gray:#28323B;             /* dark grey surface */
+  --gray-rule:#46525D;
+
+  /* ---- 2. CORNERS -------------------------------------------------------- */
+  --r-btn:2px;                /* buttons */
+  --r-field:2px;              /* inputs, selects */
+  --r-card:0px;               /* cards and panels */
+  --r-media:0px;              /* photos and video */
+  --r-chip:2px;               /* small tags and filter chips */
+  --card-gap:0px;             /* 0 = cards share their borders. Any gap separates them */
+
+  /* ---- 3. TYPEFACES ------------------------------------------------------ */
+  --font-display:"Minion Pro","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --font-ui:"Instrument Sans",Arial,sans-serif;
+  --font-body:"Inter",Arial,sans-serif;
+  --font-data:"DIN Pro","Instrument Sans",Arial,sans-serif;
+
+  --font-head:var(--font-display);   /* all large headings */
+  --head-weight:400;
+  --head-stretch:100%;
+  --head-tracking:-.014em;
+  --head-leading:1.02;
+  --font-sub:var(--font-ui);         /* small headings, card titles */
+  --sub-weight:600;
+
+  /* ---- 4. TYPE SIZES (min, fluid, max). --scale multiplies all headings --- */
+  --scale:1;
+  --fs-display:calc(clamp(3.25rem,7.7vw,7.875rem) * var(--scale));
+  --fs-h1:calc(clamp(2.5rem,5.2vw,4.75rem) * var(--scale));
+  --fs-h2:calc(clamp(2rem,3.6vw,3.25rem) * var(--scale));
+  --fs-h3:calc(clamp(1.25rem,1.7vw,1.5rem) * var(--scale));
+  --fs-statement:calc(clamp(1.5rem,2.7vw,2.375rem) * var(--scale));
+  --fs-lede:clamp(1.125rem,1.4vw,1.3125rem);
+  --fs-body:1.0625rem;
+  --fs-small:.875rem;
+  --fs-label:.75rem;
+  --label-tracking:.1em;
+
+  /* ---- 5. BUTTONS -------------------------------------------------------- */
+  --btn-h:52px;
+  --btn-px:28px;
+  --btn-font:var(--font-body);
+  --btn-weight:600;
+  --btn-size:1rem;
+  --btn-case:none;            /* none | uppercase */
+  --btn-tracking:0;
+  --btn-border:1.5px;
+
+  /* ---- 5b. BUTTON COLOUR (the "Schedule a Demo" button) ------------------
+     These are the V3 values (flat Action Red). The presets below replace them.
+     --cta-bg-2 is the top of the fill: the same value as --cta-bg means flat. */
+  --cta-bg:var(--red-action);
+  --cta-bg-2:var(--red-action);
+  --cta-hover:var(--red-deep);
+  --cta-fg:var(--white);
+  --cta-glow:none;
+  --cta-weight:var(--btn-weight);
+  --cta-size:var(--btn-size);
+  --cta-size-lg:1.0625rem;
+  --cta-arrow:none;           /* none | inline-block */
+  --cta-safe:var(--cta-bg);   /* fill for small buttons, where the label is too small to count as large text */
+
+  /* ---- 6. SPACE ---------------------------------------------------------- */
+  --density:1;                                         /* multiplies section padding */
+  --section:calc(clamp(64px,9vw,136px) * var(--density));
+  --margin:clamp(20px,5vw,80px);
+  --gutter:clamp(16px,2vw,32px);
+  --max:1320px;
+
+  /* ---- 7. LINES ---------------------------------------------------------- */
+  --hair:1px;                 /* quiet dividers */
+  --rule-w:1.5px;             /* strong rules */
+  --logo-line-w:1;            /* weight of the three lines of the mark. 1 = as drawn in the logo */
+
+  /* ---- 8. MOTION --------------------------------------------------------- */
+  --ease:cubic-bezier(.4,0,.2,1);
+  --d-1:160ms; --d-2:240ms; --d-3:600ms;
+  --stagger:80ms;
+  --travel:12px;
+}
+
+/* ---- QUICK SWITCH PRESETS (set from assets/js/skin.js) -------------------- */
+html[data-corners="soft"]{--r-btn:8px;--r-field:8px;--r-card:12px;--r-media:12px;--r-chip:8px;--card-gap:16px}
+html[data-corners="round"]{--r-btn:999px;--r-field:14px;--r-card:22px;--r-media:22px;--r-chip:999px;--card-gap:20px}
+
+html[data-heads="sans"]{--font-head:var(--font-ui);--head-weight:600;--head-tracking:-.03em;--head-leading:1.04}
+html[data-heads="condensed"]{--font-head:var(--font-ui);--head-weight:500;--head-stretch:80%;--head-tracking:-.015em;--head-leading:.98}
+
+html[data-scale="s"]{--scale:.88;--fs-body:1rem;--fs-lede:clamp(1.0625rem,1.3vw,1.1875rem)}
+html[data-scale="l"]{--scale:1.1;--fs-body:1.125rem;--fs-lede:clamp(1.1875rem,1.5vw,1.4375rem)}
+
+html[data-density="compact"]{--density:.72}
+html[data-density="airy"]{--density:1.25}
+
+/* Button colour. glow is in use. White on Pulse Red reaches 3.9:1, which passes AA only for large bold text,
+   so the lit presets set the label at 19px bold. Small buttons fall back to Action Red (4.6:1 at any size). */
+html[data-cta="glow"]{--cta-bg:#EF3F24;--cta-bg-2:#FF5233;--cta-hover:#E02C10;--cta-fg:#FFFFFF;--cta-glow:0 12px 28px -10px rgba(239,63,36,.72),0 2px 6px rgba(239,63,36,.3);
+  --cta-weight:700;--cta-size:1.1875rem;--cta-size-lg:1.25rem;--cta-arrow:inline-block;--cta-safe:var(--red-action)}
+html[data-cta="volt"]{--cta-bg:#1450E6;--cta-bg-2:#2A64FF;--cta-hover:#0F3FBA;--cta-fg:#FFFFFF;--cta-glow:0 12px 28px -10px rgba(31,91,255,.7),0 2px 6px rgba(31,91,255,.3);
+  --cta-weight:700;--cta-size:1.125rem;--cta-size-lg:1.1875rem;--cta-arrow:inline-block}
+html[data-cta="amber"]{--cta-bg:#FFAE0D;--cta-bg-2:#FFC53D;--cta-hover:#F59B00;--cta-fg:#1D252D;--cta-glow:0 12px 28px -10px rgba(255,174,13,.8),0 2px 6px rgba(255,174,13,.34);
+  --cta-weight:700;--cta-size:1.125rem;--cta-size-lg:1.1875rem;--cta-arrow:inline-block}
+
+html[data-buttons="outline"] .btn--primary{background:transparent;color:var(--fg);border-color:var(--btn-bg)}
+html[data-buttons="outline"] .btn--primary:hover{background:var(--btn-bg);color:var(--btn-fg)}
+
+/* ---- SURFACES ------------------------------------------------------------
+   Put one of these classes on a section to recolour everything inside it.
+   Every pairing below passes WCAG AA for text.                              */
+.s-white,.s-off,.s-mist,.s-blue,.s-gray,.s-black,.s-red{background:var(--bg);color:var(--fg)}
+.s-white{--bg:var(--white);--fg:var(--black);--fg-2:var(--ink-700);--rule:var(--mist-300);--rule-strong:var(--black);--card:var(--mist-50);--card-hover:var(--white);
+  --line:var(--black);--line-soft:var(--mist-400);--accent-text:var(--red-action);--link:var(--black);--focus:var(--blue-deep);--btn-bg:var(--cta-bg);--btn-bg-hover:var(--cta-hover);--btn-fg:var(--cta-fg);--btn-img:linear-gradient(180deg,var(--cta-bg-2),var(--cta-bg));--btn-shadow:var(--cta-glow);--btn-bg-sm:var(--cta-safe);--signal:var(--blue-deep)}
+.s-off{--bg:var(--mist-50);--fg:var(--black);--fg-2:var(--ink-700);--rule:var(--mist-300);--rule-strong:var(--black);--card:var(--white);--card-hover:var(--white);
+  --line:var(--black);--line-soft:var(--mist-400);--accent-text:var(--red-deep);--link:var(--black);--focus:var(--blue-deep);--btn-bg:var(--cta-bg);--btn-bg-hover:var(--cta-hover);--btn-fg:var(--cta-fg);--btn-img:linear-gradient(180deg,var(--cta-bg-2),var(--cta-bg));--btn-shadow:var(--cta-glow);--btn-bg-sm:var(--cta-safe);--signal:#2F6AAE}
+.s-mist{--bg:var(--mist);--fg:var(--black);--fg-2:var(--ink-700);--rule:var(--mist-400);--rule-strong:var(--black);--card:var(--mist-50);--card-hover:var(--white);
+  --line:var(--black);--line-soft:#8D9CA6;--accent-text:var(--red-deep);--link:var(--black);--focus:#2B5F9E;--btn-bg:var(--cta-bg);--btn-bg-hover:var(--cta-hover);--btn-fg:var(--cta-fg);--btn-img:linear-gradient(180deg,var(--cta-bg-2),var(--cta-bg));--btn-shadow:var(--cta-glow);--btn-bg-sm:var(--cta-safe);--signal:#2B5F9E}
+.s-blue{--bg:var(--blue-100);--fg:var(--black);--fg-2:var(--ink-700);--rule:#B4C8DE;--rule-strong:var(--black);--card:var(--white);--card-hover:var(--white);
+  --line:var(--black);--line-soft:#8FA6BF;--accent-text:var(--red-deep);--link:var(--black);--focus:#2B5F9E;--btn-bg:var(--cta-bg);--btn-bg-hover:var(--cta-hover);--btn-fg:var(--cta-fg);--btn-img:linear-gradient(180deg,var(--cta-bg-2),var(--cta-bg));--btn-shadow:var(--cta-glow);--btn-bg-sm:var(--cta-safe);--signal:#2B5F9E}
+.s-gray{--bg:var(--gray);--fg:var(--white);--fg-2:#B9C5CC;--rule:var(--gray-rule);--rule-strong:var(--white);--card:#323D47;--card-hover:#3A4651;
+  --line:var(--white);--line-soft:var(--mist-400);--accent-text:var(--red-soft);--link:var(--white);--focus:var(--blue);--btn-bg:var(--cta-bg);--btn-bg-hover:var(--cta-hover);--btn-fg:var(--cta-fg);--btn-img:linear-gradient(180deg,var(--cta-bg-2),var(--cta-bg));--btn-shadow:var(--cta-glow);--btn-bg-sm:var(--cta-safe);--signal:var(--blue)}
+.s-black{--bg:var(--black);--fg:var(--white);--fg-2:var(--mist-400);--rule:#3A454F;--rule-strong:var(--white);--card:var(--gray);--card-hover:#323D47;
+  --line:var(--white);--line-soft:var(--mist-400);--accent-text:var(--red-soft);--link:var(--white);--focus:var(--blue);--btn-bg:var(--cta-bg);--btn-bg-hover:var(--cta-hover);--btn-fg:var(--cta-fg);--btn-img:linear-gradient(180deg,var(--cta-bg-2),var(--cta-bg));--btn-shadow:var(--cta-glow);--btn-bg-sm:var(--cta-safe);--signal:var(--blue)}
+/* red is offered for the closing band and the trial band */
+.s-red{--bg:var(--red-action);--fg:var(--white);--fg-2:var(--white);--rule:rgba(255,255,255,.4);--rule-strong:var(--white);--card:var(--red-deep);--card-hover:var(--red-deep);
+  --line:var(--white);--line-soft:rgba(255,255,255,.7);--accent-text:var(--white);--link:var(--white);--focus:var(--white);--btn-bg:var(--white);--btn-bg-hover:var(--mist);--btn-fg:var(--black);--btn-img:none;--btn-shadow:0 14px 30px -14px rgba(29,37,45,.6);--btn-bg-sm:var(--white);--signal:var(--white)}
